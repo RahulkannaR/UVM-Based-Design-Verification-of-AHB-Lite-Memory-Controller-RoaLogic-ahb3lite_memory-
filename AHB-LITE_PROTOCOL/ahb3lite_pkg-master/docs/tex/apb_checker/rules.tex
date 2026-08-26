@@ -1,0 +1,1447 @@
+\chapter{Rules}
+
+\section{Introduction}
+
+This section describes all the rules in numerical order. Waveform examples showing how a rule is triggered are provided for each rule. Only the relevant signals are shown in each waveform. The failing conditions are shown in \textcolor{red}{red}. Also the rule trigger is shown as a pseudo-signal in the waveform.
+
+For reference, shown below is a waveform with examples of APB transfers with a 32bit data bus. The waveform shows how the core is brought out of sleep after the initial reset, followed by  a read from address A with a single wait state, and a single byte write to address B with no wait states.
+The waveform also shows the Idle, Setup, and Access phases of the APB transfer.
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PRESETn}      & 1L 1H {[dotted] 0.5H}\\
+\busref{PCLK}         & 19{c}\\
+\busref{PSEL}         & 0.5U 1U 2L 3H   2H      1L\\
+\busref{PENABLE}      & 0.5U 1U 3L 2H   1L 1H   1L\\
+\busref{PADDR}        & 0.5U 3U 3D{A}   2D{B}   1U\\
+\busref{PWRITE}       & 0.5U 3U 3L      2H      1U\\
+\busref[3:0]{PSTRB}   & 0.5U 3U 3D{0x0} 2D{0x1} 1U\\
+\busref[31:0]{PWDATA} & 0.5U 3U 3U      2D{DB}  1U\\
+\busref[31:0]{PRDATA} & 0.5U 5U D{DA}   2U      1U\\
+\busref{PREADY}       & 0.5U 4U 1L 1H   1U 1H   1U\\
+\busref{PSLVERR}      & 0.5U 4U 2L      2L      1U\\
+\busref{PWAKEUP}      & 0.5U 1U 1L 1H {[dotted] 0.5H}\\
+\busref{PAUSER}       & 0.5U 3U 3D{}    2D      1U\\
+\busref{PRUSER}       & 0.5U 3U 3D{}    2D      1U\\
+\busref{PWUSER}       & 0.5U 3U 3D{}    2D      1U\\
+\busref{PBUSER}       & 0.5U 3U 3D{}    2D      1U\\
+\busref{ABP Phase}    & 3.5D{Idle} 1D{Setup} 2D{Access} 1D{Setup} 1D{Access} 1D{Idle}\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,9.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB Transfer Examples}\label{fig:APB-Transfer-Example}
+\end{figure}
+
+\pagebreak
+
+
+
+\section{Rules}
+
+\subsection{PSEL Must remain high for the entire transfer}\label{subsec:APB-1}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-1
+  \item Severity: ERROR
+  \item Description: The PSEL signal must remain asserted (`1') during the entire transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c}\\
+\busref{PSEL}    & 0.5L 1H {[red] 1L} 1L\\
+\busref{PENABLE} & 0.5U 1L 1H 1U\\
+\busref{APB-1}   & 1.5L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-1 Example}\label{fig:APB-1}
+\end{figure}
+
+
+
+\subsection{PSEL Undefined}\label{subsec:APB-2}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-2
+  \item Severity: ERROR
+  \item Description: The PSEL signal may never be undefined (`x') or (`z').
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PRESETn} & 3.5H\\
+\busref{PCLK}    & 7{c} \\
+\busref{PSEL}    & 0.5L {[red] 1X} {[red] 1U} 1H\\
+\busref{APB-2}   & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-2 Example}\label{fig:APB-2}
+\end{figure}
+
+
+
+\subsection{PENABLE must be low during Setup Phase}\label{subsec:APB-3}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-3
+  \item Severity: ERROR
+  \item Description: The PENABLE signal must be low (`0') during the first cycle (the setup phase) of a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c} \\
+\busref{PSEL}    & 0.5L 2H 1L\\
+\busref{PENABLE} & 0.5L {[red] 1H} 1H 1L\\
+\busref{APB-3}   & 0.5L 1H 1L 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-3 Example}\label{fig:APB-3}
+\end{figure}
+
+
+\subsection{PENABLE must be high during Access Phase}\label{subsec:APB-4}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-4
+  \item Severity: ERROR
+  \item Description: The PENABLE signal must be high (`1') during the second and consecutive cycles (the access phases) of a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c} \\
+\busref{PSEL}    & 0.5L 2H 1L\\
+\busref{PENABLE} & 0.5L 1L {[red] 1L} 1L\\
+\busref{APB-4}   & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-4 Example}\label{fig:APB-4}
+\end{figure}
+
+
+
+\subsection{PENABLE undefined}\label{subsec:APB-5}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-5
+  \item Severity: ERROR
+  \item Description: The PENABLED signal may never be undefined (`x') or (`z') during a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c} \\
+\busref{PSEL}    & 0.5L 2H 1L\\
+\busref{PENABLE} & 0.5L {[red] 2X} 1L\\
+\busref{APB-5}   & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-5 Example}\label{fig:APB-5}
+\end{figure}
+
+
+
+\subsection{PADDR must remain stable for the entire transfer}\label{subsec:APB-6}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-6
+  \item Severity: ERROR
+  \item Description: The PADDR signal may not change during a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}  & 7{c} \\
+\busref{PSEL}  & 0.5L 2H 1L\\
+\busref{PADDR} & 0.5U 1D{A} {[red] 1D{B}} 1U\\
+\busref{APB-6} & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-6 Example}\label{fig:APB-6}
+\end{figure}
+
+
+
+\subsection{PADDR versus PSTRB misaligned}\label{subsec:APB-7}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-7
+  \item Severity: ERROR
+  \item Description: The PADDR signal value must be aligned with the transfer size indicated by the PSTRB signal value during a write transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}        & 11{c} \\
+\busref{PSEL}        & 0.5L 2H 2H 1L\\
+\busref[31:0]{PADDR} & 0.5U {[red] 2D{0x02} 2D{0x01}} 1U\\
+\busref{PWRITE}      & 0.5U 2H 2H 1L\\
+\busref[3:0]{PSTRB}  & 0.5U {[red] 2D{0xf} 2D{0x3}} 1U\\
+\busref{APB-7}       & 0.5L 2H 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,5.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-7 Example}\label{fig:APB-7}
+\end{figure}
+
+
+
+\subsection{PADDR should be aligned to DATA\_WIDTH}\label{subsec:APB-8}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-8
+  \item Severity: ERROR
+  \item Description: The PADDR signal value must be aligned with the DATA\_WIDTH parameter value during a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}         & 7{c} \\
+\busref{PSEL}         & 0.5L 2H 1L\\
+\busref[31:0]{PADDR}  & 0.5U {[red] 2D{0x01}} 1U\\
+\busref[31:0]{PRDATA} & 0.5U 2D{} 1U\\
+\busref{APB-8}        & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-8 Example}\label{fig:APB-8}
+\end{figure}
+
+
+
+\subsection{PADDR undefined}\label{subsec:APB-9}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-9
+  \item Severity: ERROR
+  \item Description: The PADDR signal may never be undefined (`x') or (`z') during a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PADDR}  & 0.5U {[red] 2X} 1U\\
+\busref{APB-9}  & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-9 Example}\label{fig:APB-9}
+\end{figure}
+
+
+
+\subsection{PWRITE must remain stable for the entire transfer}\label{subsec:APB-10}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-10
+  \item Severity: ERROR
+  \item Description: The PWRITE signal may not change during a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PWRITE} & 0.5U 1H {[red] 1L} 1U\\
+\busref{APB-10} & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-10 Example}\label{fig:APB-10}
+\end{figure}
+
+
+
+\subsection{PWRITE undefined}\label{subsec:APB-11}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-11
+  \item Severity: ERROR
+  \item Description: The PWRITE signal may never be undefined (`x') or (`z') during a transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PWRITE} & 0.5U {[red] 2X} 1U\\
+\busref{APB-11} & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-11 Example}\label{fig:APB-11}
+\end{figure}
+
+
+
+\subsection{PSTRB value non byte/word/dword/...}\label{subsec:APB-12}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-12
+  \item Severity: WARNING
+  \item Description: The PSTRB signal holds a strange value during a write transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}        & 35{c} \\
+\busref{PSEL}        & 0.5L 16H 1L\\
+\busref{PWRITE}      & 0.5L 16H 1L\\
+\busref[3:0]{PSTRB}  & 0.5U {[red] 2D{0x5} 2D{0x6} 2D{0x7} 2D{0x9} 2D{0xA} 2D{0xB} 2D{0xD} 2D{0xE}} 1U\\
+\busref{APB-12}      & 0.5L 16H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,15.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-12 Example}\label{fig:APB-12}
+\end{figure}
+
+\pagebreak
+
+
+
+\subsection{PSTRB must remain stable for the entire transfer}\label{subsec:APB-13}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-13
+  \item Severity: ERROR
+  \item Description: The PSTRB signal may not change during a transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PSTRB}  & 0.5U 1D{A} {[red] 1D{B}} 1U\\
+\busref{APB-13} & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-13 Example}\label{fig:APB-13}
+\end{figure}
+
+
+
+\subsection{PSTRB undefined}\label{subsec:APB-14}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-14
+  \item Severity: ERROR
+  \item Description: The PSTRB signal may never be undefined (`x') or (`z') during a transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PSTRB}  & 0.5U {[red] 2X} 1U\\
+\busref{APB-14} & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-14 Example}\label{fig:APB-14}
+\end{figure}
+
+
+
+\subsection{PPROT must remain stable for the entire transfer}\label{subsec:APB-15}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-15
+  \item Severity: ERROR
+  \item Description: The PPROT signal may not change during a transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}       & 7{c} \\
+\busref{PSEL}       & 0.5L 2H 1L\\
+\busref[2:0]{PPROT} & 0.5U 1D{A} {[red] 1D{B}} 1U\\
+\busref{APB-15}     & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-15 Example}\label{fig:APB-15}
+\end{figure}
+
+\pagebreak
+
+
+
+\subsection{PPROT undefined}\label{subsec:APB-16}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-16
+  \item Severity: ERROR
+  \item Description: The PPROT signal may never be undefined (`x') or (`z') during a transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}       & 7{c} \\
+\busref{PSEL}       & 0.5L 2H 1L\\
+\busref[2:0]{PPROT} & 0.5U {[red] 2X} 1U\\
+\busref{APB-16}     & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-16 Example}\label{fig:APB-16}
+\end{figure}
+
+
+
+\subsection{PWDATA must remain stable for the entire transfer}\label{subsec:APB-17}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-17
+  \item Severity: ERROR
+  \item Description: The PWDATA signal may not change during a write transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H                  1L\\
+\busref{PWRITE} & 0.5U 2H                  1U\\
+\busref{PWDATA} & 0.5U 1D{A} {[red] 1D{B}} 1U\\
+\busref{APB-17} & 0.5L 1L    1H            1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-17 Example}\label{fig:APB-17}
+\end{figure}
+
+
+
+\subsection{PWDATA contains 'x'}\label{subsec:APB-18}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-18
+  \item Severity: WARNING
+  \item Description: One or more bits of the PWDATA signal are undefined (`x') or (`z') during a write transfer.
+  \item APB Version: APB2, APB3
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H         1L\\
+\busref{PWRITE} & 0.5U 2H         1U\\
+\busref{PWDATA} & 0.5U {[red] 2X} 1U\\
+\busref{APB-18} & 0.5L 2H         1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-18 Example}\label{fig:APB-18}
+\end{figure}
+
+
+
+\subsection{PWDATA contains 'x'}\label{subsec:APB-19}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-19
+  \item Severity: WARNING
+  \item Description: One or more bits of the PWDATA signal, in a byte not masked by PSTRB, are undefined (`x') or (`z') during a write transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}         & 11{c} \\
+\busref{PSEL}         & 0.5L 2H         2H                1L\\
+\busref{PWRITE}       & 0.5U 2H         2H                1U\\
+\busref[1:0]{PSTRB}   & 0.5U 2D{0x1}    {[red]2D{0x2}}    1U\\
+\busref[15:0]{PWDATA} & 0.5U 2D{0xXXDC} {[red]2D{0xXXDC}} 1U\\
+\busref{APB-19}       & 0.5L 2L         2H                1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,5.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-19 Example}\label{fig:APB-19}
+\end{figure}
+
+
+
+\subsection{PRDATA contains 'x'}\label{subsec:APB-20}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-20
+  \item Severity: WARNING
+  \item Description: One or more bits of the PRDATA signal are undefined (`x') or (`z') during a read transfer.
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}         & 7{c} \\
+\busref{PSEL}         & 0.5L 2H                   1L\\
+\busref{PENABLE}      & 0.5U 1L 1H                1U\\
+\busref{PWRITE}       & 0.5U 2L                   1U\\
+\busref[15:0]{PRDATA} & 0.5U 1U {[red]1D{0xXEDC}} 1U\\
+\busref{APB-20}       & 0.5L 1L 1H                1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-20 Example}\label{fig:APB-20}
+\end{figure}
+
+\pagebreak
+
+
+
+\subsection{PREADY undefined during Access phase}\label{subsec:APB-21}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-21
+  \item Severity: ERROR
+  \item Description: The PREADY signal is undefined (`x') or (`z') during the access phase of a transfer.
+  \item APB Version: from APB3
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c} \\
+\busref{PSEL}    & 0.5L 2H           1L\\
+\busref{PENABLE} & 0.5U 1L 1H        1U\\
+\busref{PREADY}  & 0.5U 1U {[red]1X} 1U\\
+\busref{APB-21}  & 0.5L 1L 1H        1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-21 Example}\label{fig:APB-21}
+\end{figure}
+
+
+
+\subsection{PSLVERR undefined}\label{subsec:APB-22}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-22
+  \item Severity: ERROR
+  \item Description: The PSLVERR signal is undefined (`x') or (`z') during the final cycle of a transfer.
+  \item APB Version: from APB3
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c} \\
+\busref{PSEL}    & 0.5L 2H    1L\\
+\busref{PENABLE} & 0.5U 1L 1H 1U\\
+\busref{PREADY}  & 0.5U 1U 1H 1U\\
+\busref{PSLVERR} & 0.5U 1U {[red]1X} 1U\\
+\busref{APB-22}  & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-22 Example}\label{fig:APB-22}
+\end{figure}
+
+\pagebreak
+
+
+
+\subsection{Watchdog expired}\label{subsec:APB-23}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-23
+  \item Severity: FATAL
+  \item Description: The optional watchdog counter expired.
+  \item APB Version: from APB3
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}          & 13{c} \\
+\busref{PSEL}          & 0.5L 6H\\
+\busref{PENABLE}       & 0.5U 1L 5H\\
+\busref{PREADY}        & 0.5U 1U 5L\\
+\busref{watchdog\_cnt} & 0.5U 1U 1D{n} 1D{n-1} {[dotted] 1D{}} 1D{1} 1D{0}\\
+\busref{APB-23}        & 0.5L 5L 1H\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,6.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-23 Example}\label{fig:APB-23}
+\end{figure}
+
+
+
+\subsection{PWAKEUP must remain high until the end of the transfer}\label{subsec:APB-24}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-24
+  \item Severity: ERROR
+  \item Description: PWAKEUP must remain high (`1') until PREADY is high (`1'), if both PSEL and PWAKEUP are high (`1').
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 11{c} \\
+\busref{PSEL}    & 0.5L 1H 3H           1L\\
+\busref{PENABLE} & 0.5U 1L 3H           1L\\
+\busref{PREADY}  & 0.5U 1U 2L 1H        1L\\
+\busref{PWAKEUP} & 0.5H 1H 1H {[red]2L} 1L\\
+\busref{APB-24}  & 0.5L 2L 2H           1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,5.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-24 Example}\label{fig:APB-24}
+\end{figure}
+
+\pagebreak
+
+
+
+\subsection{PWAKEUP should be asserted at least one cycle before PSEL}\label{subsec:APB-25}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-25
+  \item Severity: WARNING
+  \item Description: PWAKEUP should be high (`1') at least 1 PCLK cycle before PSEL goes high (`1').
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 5{c} \\
+\busref{PWAKEUP} & 0.5L {[red]1L} 1H\\
+\busref{PSEL}    & 0.5L 1L        1H\\
+\busref{APB-25}  & 0.5L 1H        1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,2.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-25 Example}\label{fig:APB-25}
+\end{figure}
+
+
+
+\subsection{PWAKEUP raised without starting a transfer}\label{subsec:APB-26}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-26
+  \item Severity: WARNING
+  \item Description: PWAKEUP should not be raised without starting a transfer.
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c} \\
+\busref{PWAKEUP} & 0.5L 2H {[red]1L} 1L\\
+\busref{PSEL}    & 0.5L 2L 2L\\
+\busref{APB-26}  & 0.5L 2L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-26 Example}\label{fig:APB-26}
+\end{figure}
+
+
+
+\subsection{PWAKEUP undefined}\label{subsec:APB-27}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-27
+  \item Severity: ERROR
+  \item Description: The PWAKEUP signal may never be undefined (`x') or (`z').
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}    & 7{c} \\
+\busref{PWAKEUP} & 0.5L 1L {[red]1X} 1H\\
+\busref{APB-27}  & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-27 Example}\label{fig:APB-27}
+\end{figure}
+
+\pagebreak
+
+
+
+\subsection{PAUSER must remain stable for the entire transfer}\label{subsec:APB-28}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-28
+  \item Severity: ERROR
+  \item Description: The PAUSER signal may not change during a transfer.
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PAUSER} & 0.5U 1D{A} {[red] 1D{B}} 1U\\
+\busref{APB-28} & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-28 Example}\label{fig:APB-28}
+\end{figure}
+
+
+
+\subsection{PAUSER undefined}\label{subsec:APB-29}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-29
+  \item Severity: ERROR
+  \item Description: The PAUSER signal may never be undefined (`x') or (`z') during a transfer.
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PAUSER} & 0.5U {[red] 2X} 1U\\
+\busref{APB-29} & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-29 Example}\label{fig:APB-29}
+\end{figure}
+
+
+
+\subsection{PAUSER should be max 128 bits}\label{subsec:APB-30}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-30
+  \item Severity: WARNING
+  \item Description: The PAUSER signal width should be less than 128 bits.
+  \item APB Version: from APB5
+\end{description}
+
+\pagebreak
+
+
+
+\subsection{PWUSER must remain stable for the entire transfer}\label{subsec:APB-31}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-31
+  \item Severity: ERROR
+  \item Description: The PWUSER signal may not change during a transfer.
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PWUSER} & 0.5U 1D{A} {[red] 1D{B}} 1U\\
+\busref{APB-31} & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-31 Example}\label{fig:APB-31}
+\end{figure}
+
+
+
+\subsection{PWUSER undefined}\label{subsec:APB-32}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-32
+  \item Severity: ERROR
+  \item Description: The PWUSER signal may never be undefined (`x') or (`z') during a transfer.
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PWUSER}  & 0.5U {[red] 2X} 1U\\
+\busref{APB-32} & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-32 Example}\label{fig:APB-32}
+\end{figure}
+
+
+
+\subsection{PWUSER should be max DATA\_WIDTH/2 bits}\label{subsec:APB-33}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-33
+  \item Severity: WARNING
+  \item Description: The PWUSER signal width should be less than DATA\_WIDTH/2 bits.
+  \item APB Version: from APB5
+\end{description}
+
+\pagebreak
+
+
+
+\subsection{PRUSER contains 'x'}\label{subsec:APB-34}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-34
+  \item Severity: WARNING
+  \item Description: One or more bits of the PRUSER signal are undefined (`x') or (`z') during a read transfer.
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}         & 7{c} \\
+\busref{PSEL}         & 0.5L 2H                   1L\\
+\busref{PENABLE}      & 0.5U 1L 1H                1U\\
+\busref{PWRITE}       & 0.5U 2L                   1U\\
+\busref[15:0]{PRUSER} & 0.5U 1U {[red]1D{0xXEDC}} 1U\\
+\busref{APB-20}       & 0.5L 1L 1H                1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-34 Example}\label{fig:APB-34}
+\end{figure}
+
+
+
+\subsection{PRUSER should be max DATA\_WIDTH/2 bits}\label{subsec:APB-35}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-35
+  \item Severity: WARNING
+  \item Description: The PRUSER signal width should be less than DATA\_WIDTH/2 bits.
+  \item APB Version: from APB5
+\end{description}
+
+
+
+\subsection{PBUSER contains 'x'}\label{subsec:APB-36}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-36
+  \item Severity: WARNING
+  \item Description: One or more bits of the PBUSER signal are undefined (`x') or (`z') during the final cycle of a transfer.
+  \item APB Version: from APB5
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}         & 9{c} \\
+\busref{PSEL}         & 0.5L 2H            1H                1L\\
+\busref{PENABLE}      & 0.5U 1L 1H         1H                1U\\
+\busref{PREADY}       & 0.5U 1U 1L         1H                1U\\
+\busref[15:0]{PBUSER} & 0.5U 1U 1D{0xXEDC} {[red]1D{0xXEDC}} 1U\\
+\busref{APB-36}       & 0.5L 1L 1L         1H                1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,4.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-36 Example}\label{fig:APB-36}
+\end{figure}
+
+
+
+\subsection{PBUSER should be max 16 bits}\label{subsec:APB-37}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-37
+  \item Severity: WARNING
+  \item Description: The PBUSER signal width should be less than 16 bits.
+  \item APB Version: from APB5
+\end{description}
+
+\pagebreak
+
+
+
+\subsection{PSTRB must be low during read transfer}\label{subsec:APB-38}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-38
+  \item Severity: ERROR
+  \item Description: The PSTRB signal must be low (all `0') during a read transfer.
+  \item APB Version: from APB4
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PCLK}   & 7{c} \\
+\busref{PSEL}   & 0.5L 2H 1L\\
+\busref{PWRITE} & 0.5L 2L 1L\\
+\busref{PSTRB}  & 0.5U {[red] 2D{0x01}} 1U\\
+\busref{APB-38} & 0.5L 2H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-38 Example}\label{fig:APB-38}
+\end{figure}
+
+
+
+\subsection{PADDR should be max 32 bits}\label{subsec:APB-39}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-39
+  \item Severity: WARNING
+  \item Description: The PADDR signal width should be less than 32 bits.
+  \item APB Version: All
+\end{description}
+
+
+
+\subsection{PWDATA should be max 8, 16, or 32 bits wide}\label{subsec:APB-40}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-40
+  \item Severity: WARNING
+  \item Description: The PWDATA signal width should be either 8, 16, or 32 bits.
+  \item APB Version: All
+\end{description}
+
+
+
+\subsection{PRDATA should be max 8, 16, or 32 bits wide}\label{subsec:APB-41}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-41
+  \item Severity: WARNING
+  \item Description: The PRDATA signal width should be either 8, 16, or 32 bits.
+  \item APB Version: All
+\end{description}
+
+
+
+\subsection{PRESETn Undefined}\label{subsec:APB-42}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-42
+  \item Severity: ERROR
+  \item Description: The PRESETn signal may never be undefined (`x') or (`z').
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PRESETn} & 0.5L 1L 1X 1H\\
+\busref{APB-42}   & 0.5L 1L 1H 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-42 Example}\label{fig:APB-42}
+\end{figure}
+
+
+
+\subsection{PCLK Undefined}\label{subsec:APB-43}
+
+\begin{description}
+  \setlength\itemsep{-0.45em}
+  \item Message: APB-43
+  \item Severity: ERROR
+  \item Description: The PCLK signal may never be undefined (`x') or (`z').
+  \item APB Version: All
+\end{description}
+
+\begin{figure}[h]
+\begin{tikztimingtable}[%
+  timing/dslope=0.1,
+  timing/.style={x=5ex,y=2ex},
+  x=5ex,
+  timing/rowdist=3ex,
+  timing/name/.style={font=\sffamily\scriptsize}
+]
+\busref{PRESETn} & 0.5H 3H\\
+\busref{PCLK}    & 3{c} 1x 3{c}\\
+\busref{APB-43}  & 0.5L 1L 1h 1L\\
+\extracode
+\begin{pgfonlayer}{background}
+\begin{scope}[semitransparent ,semithick]
+\vertlines[darkgray,dotted]{0.5,1.5,...,3.0}
+\end{scope}
+\end{pgfonlayer}
+\end{tikztimingtable}
+\caption{APB-43 Example}\label{fig:APB-43}
+\end{figure}
+
+\pagebreak
+
+
+
+\section{Rules per signal}\label{sec:RulesPerSignal}
+
+\begin{longtable}[]{@{}lrl@{}}
+\toprule
+\textbf{Signal} & \textbf{MsgNo} & \textbf{Message}\tabularnewline
+\midrule
+\endhead
+\texttt{PRESETn} & 42 & \nameref{subsec:APB-42}\tabularnewline
+\texttt{PCLK}    & 43 & \nameref{subsec:APB-43}\tabularnewline
+\texttt{PSEL}    &  1 & \nameref{subsec:APB-1} \tabularnewline
+\texttt{PSEL}    &  2 & \nameref{subsec:APB-2} \tabularnewline
+\texttt{PENABLE} &  3 & \nameref{subsec:APB-3} \tabularnewline
+\texttt{PENABLE} &  4 & \nameref{subsec:APB-4} \tabularnewline
+\texttt{PENABLE} &  5 & \nameref{subsec:APB-5} \tabularnewline
+\texttt{PADDR}   &  6 & \nameref{subsec:APB-6} \tabularnewline
+\texttt{PADDR}   &  7 & \nameref{subsec:APB-7} \tabularnewline
+\texttt{PADDR}   &  8 & \nameref{subsec:APB-8} \tabularnewline
+\texttt{PADDR}   &  9 & \nameref{subsec:APB-9} \tabularnewline
+\texttt{PADDR}   & 39 & \nameref{subsec:APB-39}\tabularnewline
+\texttt{PWRITE}  & 10 & \nameref{subsec:APB-10}\tabularnewline
+\texttt{PWRITE}  & 11 & \nameref{subsec:APB-11}\tabularnewline
+\texttt{PSTRB}   & 12 & \nameref{subsec:APB-12}\tabularnewline
+\texttt{PSTRB}   & 13 & \nameref{subsec:APB-13}\tabularnewline
+\texttt{PSTRB}   & 14 & \nameref{subsec:APB-14}\tabularnewline
+\texttt{PSTRB}   & 38 & \nameref{subsec:APB-38}\tabularnewline
+\texttt{PPROT}   & 15 & \nameref{subsec:APB-15}\tabularnewline
+\texttt{PPROT}   & 16 & \nameref{subsec:APB-16}\tabularnewline
+\texttt{PWDATA}  & 17 & \nameref{subsec:APB-17}\tabularnewline
+\texttt{PWDATA}  & 18 & \nameref{subsec:APB-18}\tabularnewline
+\texttt{PWDATA}  & 19 & \nameref{subsec:APB-19}\tabularnewline
+\texttt{PWDATA}  & 40 & \nameref{subsec:APB-40}\tabularnewline
+\texttt{PRDATA}  & 20 & \nameref{subsec:APB-20}\tabularnewline
+\texttt{PRDATA}  & 41 & \nameref{subsec:APB-41}\tabularnewline
+\texttt{PREADY}  & 21 & \nameref{subsec:APB-21}\tabularnewline
+\texttt{PSLVERR} & 22 & \nameref{subsec:APB-22}\tabularnewline
+\texttt{PWAKEUP} & 24 & \nameref{subsec:APB-24}\tabularnewline
+\texttt{PWAKEUP} & 25 & \nameref{subsec:APB-25}\tabularnewline
+\texttt{PWAKEUP} & 26 & \nameref{subsec:APB-26}\tabularnewline
+\texttt{PWAKEUP} & 27 & \nameref{subsec:APB-27}\tabularnewline
+\texttt{PAUSER}  & 28 & \nameref{subsec:APB-28}\tabularnewline
+\texttt{PAUSER}  & 29 & \nameref{subsec:APB-29}\tabularnewline
+\texttt{PAUSER}  & 30 & \nameref{subsec:APB-30}\tabularnewline
+\texttt{PWUSER}  & 31 & \nameref{subsec:APB-31}\tabularnewline
+\texttt{PWUSER}  & 32 & \nameref{subsec:APB-32}\tabularnewline
+\texttt{PWUSER}  & 33 & \nameref{subsec:APB-33}\tabularnewline
+\texttt{PRUSER}  & 34 & \nameref{subsec:APB-34}\tabularnewline
+\texttt{PRUSER}  & 35 & \nameref{subsec:APB-35}\tabularnewline
+\texttt{PBUSER}  & 36 & \nameref{subsec:APB-36}\tabularnewline
+\texttt{PBUSER}  & 37 & \nameref{subsec:APB-37}\tabularnewline
+\bottomrule
+\caption{Rules per signal}
+\end{longtable}

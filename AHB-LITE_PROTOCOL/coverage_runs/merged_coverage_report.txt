@@ -1,0 +1,252 @@
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 09:56:23 on Aug 26,2026
+vcover report -details coverage_runs/merged_final.ucdb 
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /tb_sv_unit/ahb_coverage/cg_ahb                  95.00%        100    Uncovered            
+    covered/total bins:                                    64         68                      
+    missing/total bins:                                     4         68                      
+    % Hit:                                             94.11%        100                      
+    Coverpoint cg_ahb::cp_hburst                      100.00%        100    Covered              
+        covered/total bins:                                 8          8                      
+        missing/total bins:                                 0          8                      
+        % Hit:                                        100.00%        100                      
+        bin single                                         25          1    Covered              
+        bin incr                                           18          1    Covered              
+        bin wrap4                                          20          1    Covered              
+        bin incr4                                          21          1    Covered              
+        bin wrap8                                           6          1    Covered              
+        bin incr8                                           6          1    Covered              
+        bin wrap16                                         14          1    Covered              
+        bin incr16                                         16          1    Covered              
+    Coverpoint cg_ahb::cp_hsize                       100.00%        100    Covered              
+        covered/total bins:                                 3          3                      
+        missing/total bins:                                 0          3                      
+        % Hit:                                        100.00%        100                      
+        bin byte_xfer                                      30          1    Covered              
+        bin half_xfer                                      28          1    Covered              
+        bin word_xfer                                      68          1    Covered              
+    Coverpoint cg_ahb::cp_hwrite                      100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin wr                                             63          1    Covered              
+        bin rd                                             63          1    Covered              
+    Coverpoint cg_ahb::cp_align                       100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin aligned_start                                  34          1    Covered              
+        bin unaligned_start                                 6          1    Covered              
+    Coverpoint cg_ahb::cp_incr_len                    100.00%        100    Covered              
+        covered/total bins:                                 3          3                      
+        missing/total bins:                                 0          3                      
+        % Hit:                                        100.00%        100                      
+        bin short_burst                                     8          1    Covered              
+        bin medium_burst                                    4          1    Covered              
+        bin long_burst                                      6          1    Covered              
+    Coverpoint cg_ahb::cp_hresp_err_func              100.00%        100    Covered              
+        covered/total bins:                                 1          1                      
+        missing/total bins:                                 0          1                      
+        % Hit:                                        100.00%        100                      
+        ignore_bin error_never_possible                     0               ZERO                 
+        bin okay_seen                                     126          1    Covered              
+    Coverpoint cg_ahb::cp_hresp_err                   100.00%        100    Covered              
+        covered/total bins:                                 1          1                      
+        missing/total bins:                                 0          1                      
+        % Hit:                                        100.00%        100                      
+        ignore_bin error_never_possible                     0               ZERO                 
+        bin okay_seen                                     126          1    Covered              
+    Cross cg_ahb::cx_burst_size                       100.00%        100    Covered              
+        covered/total bins:                                24         24                      
+        missing/total bins:                                 0         24                      
+        % Hit:                                        100.00%        100                      
+        bin <wrap4,word_xfer>                               8          1    Covered              
+        bin <incr4,word_xfer>                              13          1    Covered              
+        bin <single,word_xfer>                             21          1    Covered              
+        bin <incr,half_xfer>                               10          1    Covered              
+        bin <single,byte_xfer>                              2          1    Covered              
+        bin <wrap4,byte_xfer>                               8          1    Covered              
+        bin <incr4,byte_xfer>                               6          1    Covered              
+        bin <incr16,byte_xfer>                              4          1    Covered              
+        bin <single,half_xfer>                              2          1    Covered              
+        bin <wrap4,half_xfer>                               4          1    Covered              
+        bin <incr4,half_xfer>                               2          1    Covered              
+        bin <incr16,half_xfer>                              4          1    Covered              
+        bin <incr16,word_xfer>                              8          1    Covered              
+        bin <incr,word_xfer>                                6          1    Covered              
+        bin <incr8,byte_xfer>                               2          1    Covered              
+        bin <incr8,half_xfer>                               2          1    Covered              
+        bin <incr8,word_xfer>                               2          1    Covered              
+        bin <incr,byte_xfer>                                2          1    Covered              
+        bin <wrap16,byte_xfer>                              4          1    Covered              
+        bin <wrap16,word_xfer>                              8          1    Covered              
+        bin <wrap8,byte_xfer>                               2          1    Covered              
+        bin <wrap8,half_xfer>                               2          1    Covered              
+        bin <wrap8,word_xfer>                               2          1    Covered              
+        bin <wrap16,half_xfer>                              2          1    Covered              
+    Cross cg_ahb::cx_burst_dir                        100.00%        100    Covered              
+        covered/total bins:                                16         16                      
+        missing/total bins:                                 0         16                      
+        % Hit:                                        100.00%        100                      
+        bin <wrap4,wr>                                     10          1    Covered              
+        bin <incr4,wr>                                     11          1    Covered              
+        bin <wrap4,rd>                                     10          1    Covered              
+        bin <incr4,rd>                                     10          1    Covered              
+        bin <single,wr>                                    12          1    Covered              
+        bin <single,rd>                                    13          1    Covered              
+        bin <incr,wr>                                       9          1    Covered              
+        bin <incr,rd>                                       9          1    Covered              
+        bin <incr16,wr>                                     8          1    Covered              
+        bin <incr16,rd>                                     8          1    Covered              
+        bin <incr8,wr>                                      3          1    Covered              
+        bin <incr8,rd>                                      3          1    Covered              
+        bin <wrap16,wr>                                     7          1    Covered              
+        bin <wrap16,rd>                                     7          1    Covered              
+        bin <wrap8,wr>                                      3          1    Covered              
+        bin <wrap8,rd>                                      3          1    Covered              
+    Cross cg_ahb::cx_wrap_align                        50.00%        100    Uncovered            
+        covered/total bins:                                 4          8                      
+        missing/total bins:                                 4          8                      
+        % Hit:                                         50.00%        100                      
+        bin <wrap4,aligned_start>                          20          1    Covered              
+        ignore_bin non_wrap                                 0               ZERO                 
+        bin <wrap16,aligned_start>                          8          1    Covered              
+        bin <wrap16,unaligned_start>                        6          1    Covered              
+        bin <wrap8,aligned_start>                           6          1    Covered              
+        bin <incr8,aligned_start>                           0          1    ZERO                 
+        bin <wrap4,unaligned_start>                         0          1    ZERO                 
+        bin <wrap8,unaligned_start>                         0          1    ZERO                 
+        bin <incr8,unaligned_start>                         0          1    ZERO                 
+ Covergroup instance \/tb_sv_unit::ahb_coverage::cg_ahb  
+                                                       95.00%        100    Uncovered            
+    covered/total bins:                                    64         68                      
+    missing/total bins:                                     4         68                      
+    % Hit:                                             94.11%        100                      
+    Coverpoint cp_hburst                              100.00%        100    Covered              
+        covered/total bins:                                 8          8                      
+        missing/total bins:                                 0          8                      
+        % Hit:                                        100.00%        100                      
+        bin single                                         25          1    Covered              
+        bin incr                                           18          1    Covered              
+        bin wrap4                                          20          1    Covered              
+        bin incr4                                          21          1    Covered              
+        bin wrap8                                           6          1    Covered              
+        bin incr8                                           6          1    Covered              
+        bin wrap16                                         14          1    Covered              
+        bin incr16                                         16          1    Covered              
+    Coverpoint cp_hsize                               100.00%        100    Covered              
+        covered/total bins:                                 3          3                      
+        missing/total bins:                                 0          3                      
+        % Hit:                                        100.00%        100                      
+        bin byte_xfer                                      30          1    Covered              
+        bin half_xfer                                      28          1    Covered              
+        bin word_xfer                                      68          1    Covered              
+    Coverpoint cp_hwrite                              100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin wr                                             63          1    Covered              
+        bin rd                                             63          1    Covered              
+    Coverpoint cp_align                               100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin aligned_start                                  34          1    Covered              
+        bin unaligned_start                                 6          1    Covered              
+    Coverpoint cp_incr_len                            100.00%        100    Covered              
+        covered/total bins:                                 3          3                      
+        missing/total bins:                                 0          3                      
+        % Hit:                                        100.00%        100                      
+        bin short_burst                                     8          1    Covered              
+        bin medium_burst                                    4          1    Covered              
+        bin long_burst                                      6          1    Covered              
+    Coverpoint cp_hresp_err_func                      100.00%        100    Covered              
+        covered/total bins:                                 1          1                      
+        missing/total bins:                                 0          1                      
+        % Hit:                                        100.00%        100                      
+        ignore_bin error_never_possible                     0               ZERO                 
+        bin okay_seen                                     126          1    Covered              
+    Coverpoint cp_hresp_err                           100.00%        100    Covered              
+        covered/total bins:                                 1          1                      
+        missing/total bins:                                 0          1                      
+        % Hit:                                        100.00%        100                      
+        ignore_bin error_never_possible                     0               ZERO                 
+        bin okay_seen                                     126          1    Covered              
+    Cross cx_burst_size                               100.00%        100    Covered              
+        covered/total bins:                                24         24                      
+        missing/total bins:                                 0         24                      
+        % Hit:                                        100.00%        100                      
+        bin <wrap4,word_xfer>                               8          1    Covered              
+        bin <incr4,word_xfer>                              13          1    Covered              
+        bin <single,word_xfer>                             21          1    Covered              
+        bin <incr,half_xfer>                               10          1    Covered              
+        bin <single,byte_xfer>                              2          1    Covered              
+        bin <wrap4,byte_xfer>                               8          1    Covered              
+        bin <incr4,byte_xfer>                               6          1    Covered              
+        bin <incr16,byte_xfer>                              4          1    Covered              
+        bin <single,half_xfer>                              2          1    Covered              
+        bin <wrap4,half_xfer>                               4          1    Covered              
+        bin <incr4,half_xfer>                               2          1    Covered              
+        bin <incr16,half_xfer>                              4          1    Covered              
+        bin <incr16,word_xfer>                              8          1    Covered              
+        bin <incr,word_xfer>                                6          1    Covered              
+        bin <incr8,byte_xfer>                               2          1    Covered              
+        bin <incr8,half_xfer>                               2          1    Covered              
+        bin <incr8,word_xfer>                               2          1    Covered              
+        bin <incr,byte_xfer>                                2          1    Covered              
+        bin <wrap16,byte_xfer>                              4          1    Covered              
+        bin <wrap16,word_xfer>                              8          1    Covered              
+        bin <wrap8,byte_xfer>                               2          1    Covered              
+        bin <wrap8,half_xfer>                               2          1    Covered              
+        bin <wrap8,word_xfer>                               2          1    Covered              
+        bin <wrap16,half_xfer>                              2          1    Covered              
+    Cross cx_burst_dir                                100.00%        100    Covered              
+        covered/total bins:                                16         16                      
+        missing/total bins:                                 0         16                      
+        % Hit:                                        100.00%        100                      
+        bin <wrap4,wr>                                     10          1    Covered              
+        bin <incr4,wr>                                     11          1    Covered              
+        bin <wrap4,rd>                                     10          1    Covered              
+        bin <incr4,rd>                                     10          1    Covered              
+        bin <single,wr>                                    12          1    Covered              
+        bin <single,rd>                                    13          1    Covered              
+        bin <incr,wr>                                       9          1    Covered              
+        bin <incr,rd>                                       9          1    Covered              
+        bin <incr16,wr>                                     8          1    Covered              
+        bin <incr16,rd>                                     8          1    Covered              
+        bin <incr8,wr>                                      3          1    Covered              
+        bin <incr8,rd>                                      3          1    Covered              
+        bin <wrap16,wr>                                     7          1    Covered              
+        bin <wrap16,rd>                                     7          1    Covered              
+        bin <wrap8,wr>                                      3          1    Covered              
+        bin <wrap8,rd>                                      3          1    Covered              
+    Cross cx_wrap_align                                50.00%        100    Uncovered            
+        covered/total bins:                                 4          8                      
+        missing/total bins:                                 4          8                      
+        % Hit:                                         50.00%        100                      
+        bin <wrap4,aligned_start>                          20          1    Covered              
+        ignore_bin non_wrap                                 0               ZERO                 
+        bin <wrap16,aligned_start>                          8          1    Covered              
+        bin <wrap16,unaligned_start>                        6          1    Covered              
+        bin <wrap8,aligned_start>                           6          1    Covered              
+        bin <incr8,aligned_start>                           0          1    ZERO                 
+        bin <wrap4,unaligned_start>                         0          1    ZERO                 
+        bin <wrap8,unaligned_start>                         0          1    ZERO                 
+        bin <incr8,unaligned_start>                         0          1    ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 95.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/uvm_pkg/uvm_component_name_check_visitor/visit/immed__262
+                     D:/uvm-1.2/src/base/uvm_traversal.svh(262)
+                                                        0         24
+End time: 09:56:23 on Aug 26,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

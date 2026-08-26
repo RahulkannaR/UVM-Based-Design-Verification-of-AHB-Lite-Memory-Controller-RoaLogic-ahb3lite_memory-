@@ -1,0 +1,153 @@
+# do _temp_run.do
+# vsim -c -voptargs=""+acc"" -sv_lib C:/questasim64_10.7c/uvm-1.2/win64/uvm_dpi work.tb -sv_seed 1 "+UVM_VERBOSITY=UVM_LOW" "+UVM_TESTNAME=ahb_wrap16_test" -do "coverage save -onexit D:/my_projects/AHB-LITE_PROTOCOL/coverage_runs/wrap16_test.ucdb; run -all; quit" 
+# Start time: 09:56:20 on Aug 26,2026
+# Loading C:/cygwin64/tmp\Rahul@RAHUL-LAPTOP_dpi_9536\win64_gcc-16.1.0\export_tramp.dll
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  Questa Sim-64
+# //  Version 10.7c win64 Aug 18 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.uvm_pkg(fast)
+# Loading work.tb_sv_unit(fast)
+# ** Note: (vsim-8785) UVM-aware debugging capabilities will be disabled since no compiled "questa_uvm_pkg" can be found.
+# This also means that later if you turn on UVM-aware debugging your debug simulations may have
+# different random seeds from your non-debug simulations.
+# Loading work.tb(fast)
+# Loading work.ahb3lite_pkg(fast)
+# Loading work.ahb3lite_sram1rw_sv_unit(fast)
+# Loading work.ahb3lite_sram1rw(fast)
+# Loading work.rl_ram_1r1w(fast)
+# Loading work.rl_ram_1r1w_generic(fast)
+# Loading work.ahb_if(fast)
+# Loading work.ahb_if(fast)
+# Compiling C:/cygwin64/tmp\Rahul@RAHUL-LAPTOP_dpi_9536\win64_gcc-16.1.0\exportwrapper.c
+# Loading C:/cygwin64/tmp\Rahul@RAHUL-LAPTOP_dpi_9536\win64_gcc-16.1.0\vsim_auto_compile.dll
+# Loading C:/questasim64_10.7c/uvm-1.2/win64/uvm_dpi.dll
+# coverage save -onexit D:/my_projects/AHB-LITE_PROTOCOL/coverage_runs/wrap16_test.ucdb
+#  run -all
+# UVM_INFO D:/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# INFO   : No memory technology specified. Using generic inferred memory (tb.dut.ram_inst.genblk1)
+# UVM_INFO @ 0: reporter [RNTST] Running test ahb_wrap16_test...
+# UVM_INFO ahb3lite_memory-master/uvm/agent/ahb_driver.sv(98) @ 105000: uvm_test_top.env.agt.drv [SEQ] ADDR QUEUE SIZE = 16
+# WRITE OPERATION :- ADDRESS [db5a72dc] => HWDATA [b022]
+# WRITE Data Monitor observed [b022] on address [db5a72dc]
+# WRITE OPERATION :- ADDRESS [db5a72de] => HWDATA [64cd0000]
+# WRITE Data Monitor observed [64cd0000] on address [db5a72de]
+# WRITE OPERATION :- ADDRESS [db5a72c0] => HWDATA [997d]
+# WRITE Data Monitor observed [997d] on address [db5a72c0]
+# WRITE OPERATION :- ADDRESS [db5a72c2] => HWDATA [8bcd0000]
+# WRITE Data Monitor observed [8bcd0000] on address [db5a72c2]
+# WRITE OPERATION :- ADDRESS [db5a72c4] => HWDATA [71a]
+# WRITE Data Monitor observed [71a] on address [db5a72c4]
+# WRITE OPERATION :- ADDRESS [db5a72c6] => HWDATA [799b0000]
+# WRITE Data Monitor observed [799b0000] on address [db5a72c6]
+# WRITE OPERATION :- ADDRESS [db5a72c8] => HWDATA [dfbc]
+# WRITE Data Monitor observed [dfbc] on address [db5a72c8]
+# WRITE OPERATION :- ADDRESS [db5a72ca] => HWDATA [4da60000]
+# WRITE Data Monitor observed [4da60000] on address [db5a72ca]
+# WRITE OPERATION :- ADDRESS [db5a72cc] => HWDATA [ac90]
+# WRITE Data Monitor observed [ac90] on address [db5a72cc]
+# WRITE OPERATION :- ADDRESS [db5a72ce] => HWDATA [e3400000]
+# WRITE Data Monitor observed [e3400000] on address [db5a72ce]
+# WRITE OPERATION :- ADDRESS [db5a72d0] => HWDATA [f765]
+# WRITE Data Monitor observed [f765] on address [db5a72d0]
+# WRITE OPERATION :- ADDRESS [db5a72d2] => HWDATA [7c890000]
+# WRITE Data Monitor observed [7c890000] on address [db5a72d2]
+# WRITE OPERATION :- ADDRESS [db5a72d4] => HWDATA [a5ff]
+# WRITE Data Monitor observed [a5ff] on address [db5a72d4]
+# WRITE OPERATION :- ADDRESS [db5a72d6] => HWDATA [72f50000]
+# WRITE Data Monitor observed [72f50000] on address [db5a72d6]
+# WRITE OPERATION :- ADDRESS [db5a72d8] => HWDATA [4bca]
+# WRITE Data Monitor observed [4bca] on address [db5a72d8]
+# WRITE OPERATION :- ADDRESS [db5a72da] => HWDATA [96f90000]
+# WRITE Data Monitor observed [96f90000] on address [db5a72da]
+# UVM_INFO ahb3lite_memory-master/uvm/agent/ahb_driver.sv(98) @ 285000: uvm_test_top.env.agt.drv [SEQ] ADDR QUEUE SIZE = 16
+# HSIZE = [1] -> HADDR = [db5a72dc] | MASK = [ffff] | DATA = [b022]
+# READ Data Monitor observed [b022] on Address [db5a72dc] with HRDATA [64cdb022]
+# READ Data Monitor observed [64cd0000] on Address [db5a72de] with HRDATA [64cdb022]
+# HSIZE = [1] -> HADDR = [db5a72de] | MASK = [ffff0000] | DATA = [64cd0000]
+# HSIZE = [1] -> HADDR = [db5a72c0] | MASK = [ffff] | DATA = [997d]
+# READ Data Monitor observed [997d] on Address [db5a72c0] with HRDATA [8bcd997d]
+# READ Data Monitor observed [8bcd0000] on Address [db5a72c2] with HRDATA [8bcd997d]
+# HSIZE = [1] -> HADDR = [db5a72c2] | MASK = [ffff0000] | DATA = [8bcd0000]
+# HSIZE = [1] -> HADDR = [db5a72c4] | MASK = [ffff] | DATA = [71a]
+# READ Data Monitor observed [71a] on Address [db5a72c4] with HRDATA [799b071a]
+# READ Data Monitor observed [799b0000] on Address [db5a72c6] with HRDATA [799b071a]
+# HSIZE = [1] -> HADDR = [db5a72c6] | MASK = [ffff0000] | DATA = [799b0000]
+# HSIZE = [1] -> HADDR = [db5a72c8] | MASK = [ffff] | DATA = [dfbc]
+# READ Data Monitor observed [dfbc] on Address [db5a72c8] with HRDATA [4da6dfbc]
+# READ Data Monitor observed [4da60000] on Address [db5a72ca] with HRDATA [4da6dfbc]
+# HSIZE = [1] -> HADDR = [db5a72ca] | MASK = [ffff0000] | DATA = [4da60000]
+# HSIZE = [1] -> HADDR = [db5a72cc] | MASK = [ffff] | DATA = [ac90]
+# READ Data Monitor observed [ac90] on Address [db5a72cc] with HRDATA [e340ac90]
+# READ Data Monitor observed [e3400000] on Address [db5a72ce] with HRDATA [e340ac90]
+# HSIZE = [1] -> HADDR = [db5a72ce] | MASK = [ffff0000] | DATA = [e3400000]
+# HSIZE = [1] -> HADDR = [db5a72d0] | MASK = [ffff] | DATA = [f765]
+# READ Data Monitor observed [f765] on Address [db5a72d0] with HRDATA [7c89f765]
+# READ Data Monitor observed [7c890000] on Address [db5a72d2] with HRDATA [7c89f765]
+# HSIZE = [1] -> HADDR = [db5a72d2] | MASK = [ffff0000] | DATA = [7c890000]
+# HSIZE = [1] -> HADDR = [db5a72d4] | MASK = [ffff] | DATA = [a5ff]
+# READ Data Monitor observed [a5ff] on Address [db5a72d4] with HRDATA [72f5a5ff]
+# READ Data Monitor observed [72f50000] on Address [db5a72d6] with HRDATA [72f5a5ff]
+# HSIZE = [1] -> HADDR = [db5a72d6] | MASK = [ffff0000] | DATA = [72f50000]
+# HSIZE = [1] -> HADDR = [db5a72d8] | MASK = [ffff] | DATA = [4bca]
+# READ Data Monitor observed [4bca] on Address [db5a72d8] with HRDATA [96f94bca]
+# READ Data Monitor observed [96f90000] on Address [db5a72da] with HRDATA [96f94bca]
+# HSIZE = [1] -> HADDR = [db5a72da] | MASK = [ffff0000] | DATA = [96f90000]
+# UVM_INFO D:/uvm-1.2/src/base/uvm_objection.svh(1270) @ 465000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO ahb3lite_memory-master/uvm/env/ahb_coverage.sv(92) @ 465000: uvm_test_top.env.cov [COV] Overall AHB functional coverage: 42.50%
+# UVM_INFO ahb3lite_memory-master/uvm/env/ahb_scoreboard.sv(105) @ 465000: uvm_test_top.env.sbd [SB] Scoreboard summary: 32 beats checked, 0 errors
+# UVM_INFO ahb3lite_memory-master/uvm/env/ahb_scoreboard.sv(108) @ 465000: uvm_test_top.env.sbd [SB] *** TEST PASSED ***
+# UVM_INFO D:/uvm-1.2/src/base/uvm_report_server.svh(847) @ 465000: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :    8
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [COV]     1
+# [RNTST]     1
+# [SB]     2
+# [SEQ]     2
+# [TEST_DONE]     1
+# [UVM/RELNOTES]     1
+# 
+# ** Note: $finish    : D:/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 465 ns  Iteration: 75  Instance: /tb
+# Saving coverage database on exit...
+# End time: 09:56:22 on Aug 26,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0

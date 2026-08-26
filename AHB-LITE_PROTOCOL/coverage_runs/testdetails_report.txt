@@ -1,0 +1,9 @@
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 09:56:25 on Aug 26,2026
+vcover report -testdetails coverage_runs/merged_final.ucdb 
+
+TOTAL COVERGROUP COVERAGE: 95.00%  COVERGROUP TYPES: 1
+
+TOTAL ASSERTION COVERAGE: 100.00%  ASSERTIONS: 1
+End time: 09:56:25 on Aug 26,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

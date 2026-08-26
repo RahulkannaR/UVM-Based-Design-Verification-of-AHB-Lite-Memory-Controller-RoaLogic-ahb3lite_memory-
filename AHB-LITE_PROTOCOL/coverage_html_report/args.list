@@ -1,0 +1,5 @@
+-html
+-htmldir
+coverage_html_report
+-verbose
+merged_final.ucdb

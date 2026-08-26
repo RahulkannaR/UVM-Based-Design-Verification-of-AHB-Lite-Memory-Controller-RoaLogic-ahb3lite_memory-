@@ -1,0 +1,7 @@
+var g_data = {
+g893:[{dummy:0},
+{name:'cg_ahb',f:1,type:1,id:894,tb:'69',h:'52',m:'17',hp:'75.36%',cov:['82.50%','Y'],g:'100.00%',gp:['82.50%','Y'],opts:[[],['merge_instance','auto(true)']],parent:'893'},
+{name:'\\/tb_sv_unit::ahb_coverage::cg_ahb ',f:1,type:2,id:905,tb:'69',h:'52',m:'17',hp:'75.36%',cov:['82.50%','Y'],g:'100.00%',gp:['82.50%','Y'],opts:[[],['per_instance','true']],cvg:'cg_ahb',parent:'894'}],
+dummyEnd:0
+};
+processCovergroupsData(g_data);

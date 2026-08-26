@@ -1,0 +1,4 @@
+var g_db_data = [
+{dummy:0},
+{name:'cg_ahb',f:1,type:6,id:896,tb:'68',h:'64',m:'4',hp:'94.11%',cov:['95.00%','G'],g:'100.00%',gp:['95.00%','G'],opts:[[],['merge_instance','auto(true)']],hdlPath:'/tb_sv_unit/ahb_coverage',parent:'895'}];
+processConsCovergroupsData(g_db_data);

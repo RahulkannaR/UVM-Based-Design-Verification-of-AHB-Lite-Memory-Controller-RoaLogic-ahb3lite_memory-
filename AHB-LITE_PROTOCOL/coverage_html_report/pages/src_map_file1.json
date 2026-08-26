@@ -1,0 +1,5 @@
+var g_data = {'dummy':null,
+'1':'D:/uvm-1.2/src/base/uvm_traversal.svh',
+'2':'D:/uvm-1.2/src/uvm_pkg.sv',
+'4':'ahb3lite_memory-master/tb/tb.sv',
+'3':'ahb3lite_memory-master/uvm/env/ahb_coverage.sv'};
